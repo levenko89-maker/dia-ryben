@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Дія">
 <meta name="theme-color" content="#050608">
 <title>Дія</title>
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D0%94%D1%96%D1%8F%22%2C%22short_name%22%3A%22%D0%94%D1%96%D1%8F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23bfe3f1%22%2C%22theme_color%22%3A%22%23050608%22%7D">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D0%94%D1%96%D1%8F%22%2C%22short_name%22%3A%22%D0%94%D1%96%D1%8F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23cfe4f3%22%2C%22theme_color%22%3A%22%23050608%22%7D">
 <style>
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    --nav-h: 76px;
+    --nav-h: 74px;
     --ink: #080b0f;
     --muted: #5a6570;
-    --glass-card: linear-gradient(155deg, rgba(212, 239, 246, 0.92) 0%, rgba(196, 233, 242, 0.88) 52%, rgba(173, 224, 235, 0.92) 100%);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -29,9 +29,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     color: var(--ink);
     background:
-      radial-gradient(circle at 86% 18%, rgba(176, 214, 242, 0.72) 0%, rgba(176, 214, 242, 0) 48%),
-      radial-gradient(circle at 18% 92%, rgba(196, 234, 224, 0.74) 0%, rgba(196, 234, 224, 0) 50%),
-      linear-gradient(172deg, #d3e5f2 0%, #e1edf4 42%, #ebf2f3 68%, #d7ece4 100%);
+      radial-gradient(circle at 88% 14%, rgba(173, 216, 245, 0.78) 0%, rgba(173, 216, 245, 0) 46%),
+      radial-gradient(circle at 14% 92%, rgba(195, 236, 223, 0.76) 0%, rgba(195, 236, 223, 0) 48%),
+      linear-gradient(175deg, #cfe4f3 0%, #dfeef6 46%, #e9f3f4 74%, #d6ece4 100%);
     user-select: none;
     -webkit-user-select: none;
   }
@@ -128,14 +128,15 @@
     justify-content: center;
     align-items: center;
     scroll-snap-align: center;
-    padding: 0 30px;
+    scroll-snap-stop: always;
+    padding: 0 28px;
   }
 
   /* 3D Flip Card */
   .card-stage {
     width: 100%;
-    max-width: 344px;
-    height: clamp(490px, 60svh, 560px);
+    max-width: 352px;
+    height: clamp(505px, 62svh, 575px);
     perspective: 1600px;
     cursor: pointer;
   }
@@ -151,19 +152,19 @@
   .card-face {
     position: absolute;
     inset: 0;
-    border-radius: 28px;
+    border-radius: 26px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     overflow: hidden;
-    background: linear-gradient(175deg, rgba(226, 239, 247, 0.90) 0%, rgba(213, 233, 244, 0.88) 55%, rgba(211, 232, 241, 0.92) 100%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: linear-gradient(180deg, rgba(226, 240, 248, 0.93) 0%, rgba(215, 235, 245, 0.91) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: none;
-    box-shadow: 0 14px 32px rgba(14, 34, 52, 0.05);
+    box-shadow: 0 10px 26px rgba(14, 34, 52, 0.04);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 26px 0 22px;
+    padding: 28px 0 22px;
   }
   .card-back {
     transform: rotateY(180deg);
@@ -173,33 +174,44 @@
     gap: 16px;
     padding: 24px;
   }
-  .doc-head { padding: 0 22px; flex-shrink: 0; }
+  .doc-head { padding: 0 24px; flex-shrink: 0; }
   .doc-title {
-    font-size: 26px; font-weight: 500; letter-spacing: -0.3px;
+    font-size: 27px; font-weight: 500; letter-spacing: -0.35px;
     line-height: 1.15; margin: 0; color: #0b0f14;
   }
   .doc-body {
-    display: grid; grid-template-columns: 142px 1fr; gap: 16px;
-    align-items: start; padding: 0 22px; margin: 18px 0 auto;
+    display: grid;
+    grid-template-columns: 138px 1fr;
+    gap: 22px;
+    align-items: start;
+    padding: 0 24px;
+    margin: 20px 0 auto;
   }
   .photo-box {
-    position: relative; width: 142px; height: 208px; border-radius: 14px;
-    overflow: hidden; background: #ffffff;
+    position: relative;
+    width: 138px;
+    height: 212px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
     border: none;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .photo-box img {
     width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
     image-orientation: from-image; display: block;
   }
   .photo-placeholder { font-size: 54px; color: #93a3b2; }
-  .doc-fields { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
-  .field-label { font-size: 15.5px; font-weight: 400; color: #161c22; line-height: 1.22; letter-spacing: -0.1px; }
-  .field-val { font-size: 16.5px; font-weight: 500; color: #0b0f14; margin-top: 6px; font-variant-numeric: tabular-nums; letter-spacing: 0.1px; }
+  .doc-fields { display: flex; flex-direction: column; gap: 28px; padding-top: 8px; }
+  .field-label { font-size: 15px; font-weight: 400; color: #1d242b; line-height: 1.25; letter-spacing: -0.1px; }
+  .field-val { font-size: 16px; font-weight: 500; color: #0b0f14; margin-top: 8px; font-variant-numeric: tabular-nums; letter-spacing: 0.1px; }
 
   /* Ticker */
   .ticker-wrap {
-    width: 100%; height: 32px; background: linear-gradient(90deg, rgba(164, 228, 192, 0.62) 0%, rgba(142, 214, 216, 0.62) 100%);
+    width: 100%; height: 34px;
+    background: linear-gradient(90deg, rgba(138, 219, 198, 0.72) 0%, rgba(126, 206, 216, 0.72) 100%);
     overflow: hidden; display: flex; align-items: center; flex-shrink: 0;
   }
   .ticker-track {
@@ -213,16 +225,16 @@
 
   .doc-footer {
     display: flex; justify-content: space-between; align-items: flex-end;
-    padding: 16px 22px 0; flex-shrink: 0;
+    padding: 18px 24px 0; flex-shrink: 0;
   }
   .fio {
-    font-size: 22px; font-weight: 500; line-height: 1.2;
-    letter-spacing: -0.2px; text-transform: uppercase; color: #0b0f14;
+    font-size: 23px; font-weight: 500; line-height: 1.14;
+    letter-spacing: -0.25px; text-transform: uppercase; color: #0b0f14;
   }
   .dots-btn {
-    width: 44px; height: 44px; border-radius: 50%; border: none;
+    width: 42px; height: 42px; border-radius: 50%; border: none;
     background: #050608; color: #ffffff; display: flex; align-items: center;
-    justify-content: center; font-size: 16px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0;
+    justify-content: center; font-size: 15px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0;
   }
   .qr-box { width: 214px; height: 214px; border-radius: 20px; background: #fff; padding: 14px; }
   .barcode {
@@ -230,21 +242,31 @@
     background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 5px, #111 5px 9px, transparent 9px 11px, #111 11px 13px, transparent 13px 17px);
   }
   .qr-timer { font-size: 13px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .qr-refresh-btn {
+    display: none;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: none;
+    background: #050608;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .qr-refresh-btn.visible { display: inline-flex; align-items: center; gap: 6px; }
 
-  .dots-row { display: flex; gap: 9px; justify-content: center; align-items: center; margin-top: 18px; flex-shrink: 0; }
-  .dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.45); transition: width 0.22s ease, background 0.22s ease; }
-  .dot.active { width: 7px; background: #ffffff; transform: scale(1.08); }
-
+  .dots-row { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 16px; flex-shrink: 0; }
+  .dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); transition: background 0.22s ease; }
+  .dot.active { width: 7px; background: #ffffff; transform: none; }
 
   @media (max-width: 380px) {
-    .doc-body { grid-template-columns: 132px 1fr; gap: 12px; padding: 0 20px; }
-    .photo-box { width: 132px; height: 196px; }
-    .doc-title { font-size: 26px; }
-    .field-label { font-size: 15px; }
-    .field-val { font-size: 16px; }
+    .doc-body { grid-template-columns: 128px 1fr; gap: 16px; padding: 0 20px; }
+    .photo-box { width: 128px; height: 196px; }
+    .doc-title { font-size: 25px; }
+    .field-label { font-size: 14.5px; }
+    .field-val { font-size: 15.5px; }
     .fio { font-size: 21px; }
   }
-
 
   /* Feed */
   .feed-greeting {
@@ -259,7 +281,7 @@
   .feed-notice-sub { font-size: 14px; font-weight: 500; color: #6c7782; }
   .feed-notice-text { font-size: 20px; font-weight: 600; line-height: 1.25; margin-top: 10px; color: #090d12; }
   .feed-dots { display: flex; gap: 8px; justify-content: center; margin: 14px 0 18px; }
-  .feed-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.72); }
+  .feed-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.72); border: none; padding: 0; cursor: pointer; }
   .feed-dot.active { background: #090c10; }
   .feed-card {
     background: rgba(255, 255, 255, 0.92); border-radius: 24px; padding: 22px;
@@ -397,11 +419,11 @@
   .nav-btn {
     position: relative; background: none; border: none; color: #9ea6b0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 5px; font-size: 11.5px; font-weight: 500; cursor: pointer;
+    gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer;
     height: var(--nav-h); padding: 8px 2px; white-space: nowrap;
   }
   .nav-btn.active { color: #ffffff; font-weight: 600; }
-  .nav-btn svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .nav-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.75; }
   .menu-dot { position: absolute; top: 8px; right: calc(50% - 14px); width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; }
 
   /* Sheet */
@@ -420,6 +442,7 @@
     width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #d5dfe8;
     font-size: 15px; background: #fff;
   }
+  .sheet-err { color: #c62828; font-size: 13px; margin-top: 8px; min-height: 16px; }
   .btn-primary {
     width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 16px;
     background: #0c1015; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer;
@@ -437,10 +460,14 @@
     <div class="feed-greeting"><span id="greeting">Привіт, Богдан</span><span>👋</span></div>
     <div class="feed-section-title">Нові повідомлення</div>
     <div class="feed-notice-card">
-      <div class="feed-notice-sub">Зверніть увагу</div>
-      <div class="feed-notice-text">До вашої Дії підключено новий пристрій</div>
+      <div class="feed-notice-sub" id="noticeSub">Зверніть увагу</div>
+      <div class="feed-notice-text" id="noticeText">До вашої Дії підключено новий пристрій</div>
     </div>
-    <div class="feed-dots"><span class="feed-dot active"></span><span class="feed-dot"></span><span class="feed-dot"></span></div>
+    <div class="feed-dots" id="feedDots">
+      <button class="feed-dot active" onclick="setNotice(0)" aria-label="Повідомлення 1"></button>
+      <button class="feed-dot" onclick="setNotice(1)" aria-label="Повідомлення 2"></button>
+      <button class="feed-dot" onclick="setNotice(2)" aria-label="Повідомлення 3"></button>
+    </div>
 
     <div class="feed-card" onclick="switchTab('services')">
       <h2 class="feed-card-title">Незламність</h2>
@@ -457,7 +484,7 @@
 
     <div class="feed-card" onclick="switchTab('docs')">
       <div class="intl-preview">
-        <div class="intl-card-mock"><b>National ID</b><br>of Ukraine<br><span style="color:#52606d;">29.03.2011</span></div>
+        <div class="intl-card-mock"><b>National ID</b><br>of Ukraine<br><span style="color:#52606d;" id="intlBirthMock">29.03.2011</span></div>
         <div class="intl-qr-mock" id="feedIntlQr"></div>
       </div>
       <h2 class="feed-card-title">Активуйте міжнародні документи</h2>
@@ -495,13 +522,13 @@
         <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
     </div>
-    <div class="ai-banner">в тестовому режимі • Працюю в тестовому режимі • Працюю в тестовому режимі</div>
+    <div class="ai-banner">Працюю в тестовому режимі • Працюю в тестовому режимі • Працюю в тестовому режимі</div>
     <div class="chat-log" id="chatLog">
       <div class="ai-date-pill">Сьогодні</div>
       <div class="msg-row">
         <span style="font-size:20px;line-height:1.3;">✦</span>
         <div>
-          <div class="msg bot"><b>Привіт, Богдан.</b><br><br>Ставте запитання — я допоможу розібратись будь з чим.<br><br>Не знаєте, що спитати? Можете замовити витяг про місце проживання через чат.</div>
+          <div class="msg bot"><b id="aiGreeting">Привіт, Богдан.</b><br><br>Ставте запитання — я допоможу розібратись будь з чим.<br><br>Не знаєте, що спитати? Можете замовити витяг про місце проживання через чат.</div>
           <div class="msg-actions"><span>👍</span><span>👎</span><span>❐</span></div>
         </div>
       </div>
@@ -591,10 +618,17 @@ const DEFAULT_STATE = {
   photo: ''
 };
 
+const NOTICES = [
+  { sub: 'Зверніть увагу', text: 'До вашої Дії підключено новий пристрій' },
+  { sub: 'Оновлення', text: 'Міжнародні документи готові до активації' },
+  { sub: 'Безпека', text: 'Перевірте активні сесії у розділі Дія.Підпис' }
+];
+
 let state = loadState();
 let activeIdx = 0;
 let flippedIdx = -1;
 let qrExpiresAt = Date.now() + QR_TTL_MS;
+let qrTimerId = null;
 let scrollTimer = null;
 
 const DOCS = [
@@ -655,6 +689,13 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
+function setNotice(idx) {
+  const n = NOTICES[idx] || NOTICES[0];
+  document.getElementById('noticeSub').textContent = n.sub;
+  document.getElementById('noticeText').textContent = n.text;
+  document.querySelectorAll('#feedDots .feed-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
 function switchTab(tab) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen-' + tab).classList.add('active');
@@ -685,6 +726,12 @@ function makeQrSvg(seed) {
   return `<svg viewBox="0 0 21 21" width="100%" height="100%" shape-rendering="crispEdges">${rects}</svg>`;
 }
 
+function refreshQr(e) {
+  if (e) e.stopPropagation();
+  qrExpiresAt = Date.now() + QR_TTL_MS;
+  updateQrTimer();
+}
+
 function toggleFlip(idx) {
   flippedIdx = (flippedIdx === idx) ? -1 : idx;
   if (flippedIdx === idx) qrExpiresAt = Date.now() + QR_TTL_MS;
@@ -694,11 +741,19 @@ function toggleFlip(idx) {
   updateQrTimer();
 }
 
-function renderDocs() {
+function renderGreeting() {
   document.getElementById('greeting').textContent = `Привіт, ${state.firstName}`;
+  const aiG = document.getElementById('aiGreeting');
+  if (aiG) aiG.textContent = `Привіт, ${state.firstName}.`;
+  const intlBirth = document.getElementById('intlBirthMock');
+  if (intlBirth) intlBirth.textContent = state.birthDate;
+}
+
+function renderDocs() {
+  renderGreeting();
   document.getElementById('feedIntlQr').innerHTML = makeQrSvg('intl' + state.rnokpp);
   const track = document.getElementById('cardsTrack');
-  const tickerText = 'Документ діє під час воєнного стану. Ой у лузі червона калина похилилася.';
+  const tickerText = escapeHtml('Документ діє під час воєнного стану. Ой у лузі червона калина похилилася.');
 
   track.innerHTML = DOCS.map((d, i) => `
     <div class="card-slide">
@@ -708,7 +763,7 @@ function renderDocs() {
             <div class="doc-head"><h2 class="doc-title">${escapeHtml(d.title)}</h2></div>
             <div class="doc-body">
               <div class="photo-box" onclick="event.stopPropagation(); pickPhoto();">
-                ${state.photo ? `<img src="${state.photo}" alt="Фото">` : `<span class="photo-placeholder">👤</span>`}
+                ${state.photo ? `<img src="${state.photo}" alt="Фото" loading="eager" decoding="sync">` : `<span class="photo-placeholder">👤</span>`}
               </div>
               <div class="doc-fields">
                 <div><div class="field-label">Дата<br>народження:</div><div class="field-val">${escapeHtml(state.birthDate)}</div></div>
@@ -729,7 +784,8 @@ function renderDocs() {
             <div style="font-weight:700;font-size:18px;">${escapeHtml(d.title)}</div>
             <div class="qr-box">${makeQrSvg(d.id + state.rnokpp)}</div>
             <div class="barcode"></div>
-            <div class="qr-timer">Код дійсний ще 03:00</div>
+            <div class="qr-timer" data-qr-idx="${i}">Код дійсний ще 03:00</div>
+            <button class="qr-refresh-btn" data-qr-btn="${i}" onclick="refreshQr(event)">Оновити QR</button>
           </div>
         </div>
       </div>
@@ -740,7 +796,8 @@ function renderDocs() {
   dots.innerHTML = DOCS.map((_, i) => `<span class="dot ${i === activeIdx ? 'active' : ''}"></span>`).join('');
 
   const syncSlide = () => {
-    const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    const w = track.clientWidth || 1;
+    const idx = Math.round(track.scrollLeft / w);
     if (idx !== activeIdx && idx >= 0 && idx < DOCS.length) {
       flippedIdx = -1;
       document.querySelectorAll('.card-3d').forEach(el => el.classList.remove('is-flipped'));
@@ -819,17 +876,32 @@ function openProfile() {
     <label>Прізвище</label><input id="fL" value="${escapeHtml(state.lastName)}">
     <label>Ім'я</label><input id="fF" value="${escapeHtml(state.firstName)}">
     <label>По батькові</label><input id="fM" value="${escapeHtml(state.middleName)}">
-    <label>Дата народження</label><input id="fB" value="${escapeHtml(state.birthDate)}">
-    <label>РНОКПП</label><input id="fR" value="${escapeHtml(state.rnokpp)}">
+    <label>Дата народження (ДД.ММ.РРРР)</label><input id="fB" value="${escapeHtml(state.birthDate)}" placeholder="29.03.2011">
+    <label>РНОКПП (10 цифр)</label><input id="fR" value="${escapeHtml(state.rnokpp)}" inputmode="numeric" maxlength="10">
+    <div class="sheet-err" id="profileErr"></div>
     <button class="btn-primary" onclick="saveProfile()">Зберегти</button>
   `);
 }
 function saveProfile() {
-  state.lastName = document.getElementById('fL').value.trim() || state.lastName;
-  state.firstName = document.getElementById('fF').value.trim() || state.firstName;
-  state.middleName = document.getElementById('fM').value.trim() || state.middleName;
-  state.birthDate = document.getElementById('fB').value.trim() || state.birthDate;
-  state.rnokpp = document.getElementById('fR').value.trim() || state.rnokpp;
+  const l = document.getElementById('fL').value.trim();
+  const f = document.getElementById('fF').value.trim();
+  const m = document.getElementById('fM').value.trim();
+  const b = document.getElementById('fB').value.trim();
+  const r = document.getElementById('fR').value.trim();
+  const errEl = document.getElementById('profileErr');
+  if (b && !/^\d{2}\.\d{2}\.\d{4}$/.test(b)) {
+    errEl.textContent = 'Формат дати: ДД.ММ.РРРР';
+    return;
+  }
+  if (r && !/^\d{10}$/.test(r)) {
+    errEl.textContent = 'РНОКПП має містити рівно 10 цифр';
+    return;
+  }
+  state.lastName = l || state.lastName;
+  state.firstName = f || state.firstName;
+  state.middleName = m || state.middleName;
+  state.birthDate = b || state.birthDate;
+  state.rnokpp = r || state.rnokpp;
   if (saveState()) { renderDocs(); closeSheet(); }
 }
 
@@ -868,16 +940,37 @@ function sendChat() {
 function updateQrTimer() {
   if (document.hidden) return;
   const remMs = qrExpiresAt - Date.now();
-  if (remMs <= 0) qrExpiresAt = Date.now() + QR_TTL_MS;
-  const sec = Math.max(0, Math.ceil((qrExpiresAt - Date.now()) / 1000));
-  const txt = `Код дійсний ще ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-  document.querySelectorAll('.qr-timer').forEach(el => { el.textContent = txt; });
+  const expired = remMs <= 0;
+  const sec = Math.max(0, Math.ceil(remMs / 1000));
+  const txt = expired
+    ? 'Термін дії коду закінчився'
+    : `Код дійсний ще ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+  document.querySelectorAll('.qr-timer').forEach(el => {
+    if (Number(el.dataset.qrIdx) === flippedIdx || flippedIdx === -1) {
+      el.textContent = txt;
+    }
+  });
+  document.querySelectorAll('.qr-refresh-btn').forEach(btn => {
+    btn.classList.toggle('visible', expired && Number(btn.dataset.qrBtn) === flippedIdx);
+  });
 }
 
-document.addEventListener('visibilitychange', updateQrTimer);
-setInterval(updateQrTimer, 1000);
+function startQrLoop() {
+  if (qrTimerId) clearInterval(qrTimerId);
+  qrTimerId = setInterval(updateQrTimer, 1000);
+}
+function stopQrLoop() {
+  if (qrTimerId) { clearInterval(qrTimerId); qrTimerId = null; }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopQrLoop();
+  else { updateQrTimer(); startQrLoop(); }
+});
+
 renderDocs();
 renderServices();
+startQrLoop();
 </script>
 </body>
 </html>
