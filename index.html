@@ -29,9 +29,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     color: var(--ink);
     background:
-      radial-gradient(circle at 62% 8%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 44%),
-      radial-gradient(circle at 88% 85%, rgba(124, 214, 229, 0.65) 0%, rgba(124, 214, 229, 0) 46%),
-      linear-gradient(168deg, #b9dfe9 0%, #d7eef3 38%, #e4f3f0 64%, #9ad6e4 100%);
+      radial-gradient(circle at 86% 18%, rgba(176, 214, 242, 0.72) 0%, rgba(176, 214, 242, 0) 48%),
+      radial-gradient(circle at 18% 92%, rgba(196, 234, 224, 0.74) 0%, rgba(196, 234, 224, 0) 50%),
+      linear-gradient(172deg, #d3e5f2 0%, #e1edf4 42%, #ebf2f3 68%, #d7ece4 100%);
     user-select: none;
     -webkit-user-select: none;
   }
@@ -135,7 +135,7 @@
   .card-stage {
     width: 100%;
     max-width: 392px;
-    height: clamp(480px, 67svh, 600px);
+    height: clamp(476px, 66.5svh, 596px);
     perspective: 1600px;
     cursor: pointer;
   }
@@ -155,15 +155,15 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     overflow: hidden;
-    background: linear-gradient(160deg, rgba(218, 238, 245, 0.92) 0%, rgba(197, 232, 242, 0.88) 55%, rgba(176, 226, 238, 0.92) 100%);
+    background: linear-gradient(160deg, rgba(235, 241, 247, 0.92) 0%, rgba(227, 236, 245, 0.89) 58%, rgba(221, 235, 240, 0.92) 100%);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: none;
-    box-shadow: 0 18px 40px rgba(10, 32, 48, 0.08);
+    box-shadow: 0 14px 32px rgba(14, 34, 52, 0.06);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 26px 0 24px;
+    padding: 28px 0 24px;
   }
   .card-back {
     transform: rotateY(180deg);
@@ -175,16 +175,16 @@
   }
   .doc-head { padding: 0 24px; flex-shrink: 0; }
   .doc-title {
-    font-size: 28px; font-weight: 500; letter-spacing: -0.35px;
-    line-height: 1.15; margin: 0; color: #090d12;
+    font-size: 29px; font-weight: 500; letter-spacing: -0.35px;
+    line-height: 1.15; margin: 0; color: #0b0f14;
   }
   .doc-body {
-    display: grid; grid-template-columns: minmax(142px, 42%) 1fr; gap: 18px;
-    align-items: start; padding: 0 24px; margin: 12px 0;
+    display: grid; grid-template-columns: minmax(140px, 158px) 1fr; gap: 20px;
+    align-items: start; padding: 0 24px; margin: 14px 0 auto;
   }
   .photo-box {
-    position: relative; width: 100%; max-width: 158px; aspect-ratio: 3 / 4.2; border-radius: 16px;
-    overflow: hidden; background: rgba(255, 255, 255, 0.9);
+    position: relative; width: 100%; max-width: 158px; height: 238px; border-radius: 16px;
+    overflow: hidden; background: rgba(246, 248, 251, 0.94);
     border: none;
     display: flex; align-items: center; justify-content: center;
   }
@@ -193,13 +193,13 @@
     image-orientation: from-image; display: block;
   }
   .photo-placeholder { font-size: 54px; color: #93a3b2; }
-  .doc-fields { display: flex; flex-direction: column; gap: 22px; padding-top: 6px; }
-  .field-label { font-size: 18px; font-weight: 400; color: #182028; line-height: 1.2; }
-  .field-val { font-size: 20px; font-weight: 500; color: #090d12; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .doc-fields { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
+  .field-label { font-size: 18px; font-weight: 400; color: #1b222a; line-height: 1.2; }
+  .field-val { font-size: 19px; font-weight: 500; color: #0b0f14; margin-top: 7px; font-variant-numeric: tabular-nums; }
 
   /* Ticker */
   .ticker-wrap {
-    width: 100%; height: 38px; background: rgba(116, 214, 174, 0.55);
+    width: 100%; height: 38px; background: rgba(124, 198, 208, 0.46);
     overflow: hidden; display: flex; align-items: center; flex-shrink: 0;
   }
   .ticker-track {
@@ -213,14 +213,14 @@
 
   .doc-footer {
     display: flex; justify-content: space-between; align-items: flex-end;
-    padding: 16px 24px 0; flex-shrink: 0;
+    padding: 18px 24px 0; flex-shrink: 0;
   }
   .fio {
-    font-size: 22px; font-weight: 500; line-height: 1.15;
-    letter-spacing: -0.2px; text-transform: uppercase; color: #090d12;
+    font-size: 24px; font-weight: 500; line-height: 1.15;
+    letter-spacing: -0.2px; text-transform: uppercase; color: #0b0f14;
   }
   .dots-btn {
-    width: 46px; height: 46px; border-radius: 50%; border: none;
+    width: 48px; height: 48px; border-radius: 50%; border: none;
     background: #090c10; color: #ffffff; display: flex; align-items: center;
     justify-content: center; font-size: 17px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0;
   }
@@ -234,6 +234,14 @@
   .dots-row { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 14px; flex-shrink: 0; }
   .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.58); transition: width 0.22s ease, background 0.22s ease; }
   .dot.active { width: 8px; background: #ffffff; transform: scale(1.12); }
+
+
+  @media (max-width: 380px) {
+    .doc-body { grid-template-columns: 136px 1fr; gap: 14px; padding: 0 20px; }
+    .photo-box { height: 212px; }
+    .doc-title { font-size: 26px; }
+    .fio { font-size: 21px; }
+  }
 
   /* Feed */
   .feed-greeting {
@@ -569,7 +577,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'diia_state_v9';
+const STORAGE_KEY = 'diia_state_v11';
 const QR_TTL_MS = 180000;
 const DEFAULT_STATE = {
   lastName: 'Левенко',
