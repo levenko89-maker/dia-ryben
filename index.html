@@ -128,14 +128,14 @@
     justify-content: center;
     align-items: center;
     scroll-snap-align: center;
-    padding: 0 22px;
+    padding: 0 30px;
   }
 
   /* 3D Flip Card */
   .card-stage {
     width: 100%;
-    max-width: 392px;
-    height: clamp(476px, 66.5svh, 596px);
+    max-width: 344px;
+    height: clamp(490px, 60svh, 560px);
     perspective: 1600px;
     cursor: pointer;
   }
@@ -155,15 +155,15 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     overflow: hidden;
-    background: linear-gradient(160deg, rgba(235, 241, 247, 0.92) 0%, rgba(227, 236, 245, 0.89) 58%, rgba(221, 235, 240, 0.92) 100%);
+    background: linear-gradient(175deg, rgba(226, 239, 247, 0.90) 0%, rgba(213, 233, 244, 0.88) 55%, rgba(211, 232, 241, 0.92) 100%);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: none;
-    box-shadow: 0 14px 32px rgba(14, 34, 52, 0.06);
+    box-shadow: 0 14px 32px rgba(14, 34, 52, 0.05);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 28px 0 24px;
+    padding: 26px 0 22px;
   }
   .card-back {
     transform: rotateY(180deg);
@@ -173,18 +173,18 @@
     gap: 16px;
     padding: 24px;
   }
-  .doc-head { padding: 0 24px; flex-shrink: 0; }
+  .doc-head { padding: 0 22px; flex-shrink: 0; }
   .doc-title {
-    font-size: 29px; font-weight: 500; letter-spacing: -0.35px;
+    font-size: 26px; font-weight: 500; letter-spacing: -0.3px;
     line-height: 1.15; margin: 0; color: #0b0f14;
   }
   .doc-body {
-    display: grid; grid-template-columns: minmax(140px, 158px) 1fr; gap: 20px;
-    align-items: start; padding: 0 24px; margin: 14px 0 auto;
+    display: grid; grid-template-columns: 142px 1fr; gap: 16px;
+    align-items: start; padding: 0 22px; margin: 18px 0 auto;
   }
   .photo-box {
-    position: relative; width: 100%; max-width: 158px; height: 238px; border-radius: 16px;
-    overflow: hidden; background: rgba(246, 248, 251, 0.94);
+    position: relative; width: 142px; height: 208px; border-radius: 14px;
+    overflow: hidden; background: #ffffff;
     border: none;
     display: flex; align-items: center; justify-content: center;
   }
@@ -193,18 +193,18 @@
     image-orientation: from-image; display: block;
   }
   .photo-placeholder { font-size: 54px; color: #93a3b2; }
-  .doc-fields { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
-  .field-label { font-size: 18px; font-weight: 400; color: #1b222a; line-height: 1.2; }
-  .field-val { font-size: 19px; font-weight: 500; color: #0b0f14; margin-top: 7px; font-variant-numeric: tabular-nums; }
+  .doc-fields { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
+  .field-label { font-size: 15.5px; font-weight: 400; color: #161c22; line-height: 1.22; letter-spacing: -0.1px; }
+  .field-val { font-size: 16.5px; font-weight: 500; color: #0b0f14; margin-top: 6px; font-variant-numeric: tabular-nums; letter-spacing: 0.1px; }
 
   /* Ticker */
   .ticker-wrap {
-    width: 100%; height: 38px; background: rgba(124, 198, 208, 0.46);
+    width: 100%; height: 32px; background: linear-gradient(90deg, rgba(164, 228, 192, 0.62) 0%, rgba(142, 214, 216, 0.62) 100%);
     overflow: hidden; display: flex; align-items: center; flex-shrink: 0;
   }
   .ticker-track {
     display: flex; width: max-content; animation: tickerScroll 18s linear infinite;
-    white-space: nowrap; font-size: 15.5px; font-weight: 500; color: #0b231b;
+    white-space: nowrap; font-size: 14.5px; font-weight: 500; color: #0b231b;
     will-change: transform;
   }
   .app-shell:not(.on-docs) .ticker-track { animation-play-state: paused; }
@@ -213,16 +213,16 @@
 
   .doc-footer {
     display: flex; justify-content: space-between; align-items: flex-end;
-    padding: 18px 24px 0; flex-shrink: 0;
+    padding: 16px 22px 0; flex-shrink: 0;
   }
   .fio {
-    font-size: 24px; font-weight: 500; line-height: 1.15;
+    font-size: 22px; font-weight: 500; line-height: 1.2;
     letter-spacing: -0.2px; text-transform: uppercase; color: #0b0f14;
   }
   .dots-btn {
-    width: 48px; height: 48px; border-radius: 50%; border: none;
-    background: #090c10; color: #ffffff; display: flex; align-items: center;
-    justify-content: center; font-size: 17px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%; border: none;
+    background: #050608; color: #ffffff; display: flex; align-items: center;
+    justify-content: center; font-size: 16px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0;
   }
   .qr-box { width: 214px; height: 214px; border-radius: 20px; background: #fff; padding: 14px; }
   .barcode {
@@ -231,17 +231,20 @@
   }
   .qr-timer { font-size: 13px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  .dots-row { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 14px; flex-shrink: 0; }
-  .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.58); transition: width 0.22s ease, background 0.22s ease; }
-  .dot.active { width: 8px; background: #ffffff; transform: scale(1.12); }
+  .dots-row { display: flex; gap: 9px; justify-content: center; align-items: center; margin-top: 18px; flex-shrink: 0; }
+  .dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.45); transition: width 0.22s ease, background 0.22s ease; }
+  .dot.active { width: 7px; background: #ffffff; transform: scale(1.08); }
 
 
   @media (max-width: 380px) {
-    .doc-body { grid-template-columns: 136px 1fr; gap: 14px; padding: 0 20px; }
-    .photo-box { height: 212px; }
+    .doc-body { grid-template-columns: 132px 1fr; gap: 12px; padding: 0 20px; }
+    .photo-box { width: 132px; height: 196px; }
     .doc-title { font-size: 26px; }
+    .field-label { font-size: 15px; }
+    .field-val { font-size: 16px; }
     .fio { font-size: 21px; }
   }
+
 
   /* Feed */
   .feed-greeting {
@@ -577,7 +580,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'diia_state_v11';
+const STORAGE_KEY = 'diia_state_v13';
 const QR_TTL_MS = 180000;
 const DEFAULT_STATE = {
   lastName: 'Левенко',
