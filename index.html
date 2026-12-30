@@ -10,6 +10,9 @@
 <meta name="theme-color" content="#050608">
 <title>Дія</title>
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D0%94%D1%96%D1%8F%22%2C%22short_name%22%3A%22%D0%94%D1%96%D1%8F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23cfe4f3%22%2C%22theme_color%22%3A%22%23050608%22%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
@@ -26,12 +29,14 @@
     height: 100%;
     height: 100dvh;
     overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    font-family: "e-Ukraine", "Manrope", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: var(--ink);
     background:
-      radial-gradient(circle at 88% 14%, rgba(173, 216, 245, 0.78) 0%, rgba(173, 216, 245, 0) 46%),
-      radial-gradient(circle at 14% 92%, rgba(195, 236, 223, 0.76) 0%, rgba(195, 236, 223, 0) 48%),
-      linear-gradient(175deg, #cfe4f3 0%, #dfeef6 46%, #e9f3f4 74%, #d6ece4 100%);
+      radial-gradient(circle at 92% 18%, rgba(132, 206, 242, 0.72) 0%, rgba(132, 206, 242, 0) 46%),
+      radial-gradient(circle at 12% 38%, rgba(183, 232, 229, 0.65) 0%, rgba(183, 232, 229, 0) 44%),
+      radial-gradient(circle at 82% 86%, rgba(128, 198, 238, 0.74) 0%, rgba(128, 198, 238, 0) 50%),
+      radial-gradient(circle at 22% 92%, rgba(235, 214, 236, 0.58) 0%, rgba(235, 214, 236, 0) 46%),
+      linear-gradient(180deg, #d8ecf5 0%, #e4f2f6 44%, #dff0f5 76%, #cbe5f0 100%);
     user-select: none;
     -webkit-user-select: none;
   }
@@ -156,7 +161,7 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(226, 240, 248, 0.93) 0%, rgba(215, 235, 245, 0.91) 100%);
+    background: linear-gradient(175deg, rgba(214, 236, 246, 0.88) 0%, rgba(225, 241, 247, 0.82) 52%, rgba(211, 235, 246, 0.88) 100%);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: none;
@@ -171,27 +176,28 @@
     background: linear-gradient(165deg, #f5f9fb 0%, #e4f0f5 100%);
     justify-content: center;
     align-items: center;
-    gap: 16px;
-    padding: 24px;
+    gap: 12px;
+    padding: 18px;
   }
-  .doc-head { padding: 0 24px; flex-shrink: 0; }
+  .doc-head { padding: 0 22px; flex-shrink: 0; }
   .doc-title {
-    font-size: 27px; font-weight: 500; letter-spacing: -0.35px;
+    font-family: "e-Ukraine", "Montserrat", "Manrope", sans-serif;
+    font-size: 20.5px; font-weight: 500; letter-spacing: -0.45px;
     line-height: 1.15; margin: 0; color: #0b0f14;
   }
   .doc-body {
     display: grid;
-    grid-template-columns: 138px 1fr;
-    gap: 22px;
+    grid-template-columns: 124px 1fr;
+    gap: 20px;
     align-items: start;
-    padding: 0 24px;
-    margin: 20px 0 auto;
+    padding: 0 22px;
+    margin: 18px 0 auto;
   }
   .photo-box {
     position: relative;
-    width: 138px;
-    height: 212px;
-    border-radius: 14px;
+    width: 124px;
+    height: 192px;
+    border-radius: 13px;
     overflow: hidden;
     background: #ffffff;
     border: none;
@@ -204,20 +210,26 @@
     image-orientation: from-image; display: block;
   }
   .photo-placeholder { font-size: 54px; color: #93a3b2; }
-  .doc-fields { display: flex; flex-direction: column; gap: 28px; padding-top: 8px; }
-  .field-label { font-size: 15px; font-weight: 400; color: #1d242b; line-height: 1.25; letter-spacing: -0.1px; }
-  .field-val { font-size: 16px; font-weight: 500; color: #0b0f14; margin-top: 8px; font-variant-numeric: tabular-nums; letter-spacing: 0.1px; }
+  .doc-fields { display: flex; flex-direction: column; gap: 22px; padding-top: 2px; }
+  .field-label {
+    font-family: "e-Ukraine", "Montserrat", "Manrope", sans-serif;
+    font-size: 14.5px; font-weight: 500; color: #0b0f14; line-height: 1.24; letter-spacing: -0.25px;
+  }
+  .field-val {
+    font-family: "e-Ukraine", "Montserrat", "Manrope", sans-serif;
+    font-size: 14.5px; font-weight: 500; color: #0b0f14; margin-top: 6px; font-variant-numeric: tabular-nums; letter-spacing: 0.35px;
+  }
 
   /* Ticker */
   .ticker-wrap {
-    width: 100%; height: 34px;
-    background: linear-gradient(90deg, rgba(138, 219, 198, 0.72) 0%, rgba(126, 206, 216, 0.72) 100%);
+    width: 100%; height: 30px;
+    background: linear-gradient(90deg, rgba(126, 214, 152, 0.78) 0%, rgba(138, 212, 194, 0.78) 100%);
     overflow: hidden; display: flex; align-items: center; flex-shrink: 0;
   }
   .ticker-track {
     display: flex; width: max-content; animation: tickerScroll 18s linear infinite;
-    white-space: nowrap; font-size: 14.5px; font-weight: 500; color: #0b231b;
-    will-change: transform;
+    white-space: nowrap; font-size: 13.5px; font-weight: 500; color: #0b231b;
+    letter-spacing: -0.15px; will-change: transform;
   }
   .app-shell:not(.on-docs) .ticker-track { animation-play-state: paused; }
   .ticker-track span { padding-right: 28px; }
@@ -225,18 +237,19 @@
 
   .doc-footer {
     display: flex; justify-content: space-between; align-items: flex-end;
-    padding: 18px 24px 0; flex-shrink: 0;
+    padding: 18px 22px 0; flex-shrink: 0;
   }
   .fio {
-    font-size: 23px; font-weight: 500; line-height: 1.14;
-    letter-spacing: -0.25px; text-transform: uppercase; color: #0b0f14;
+    font-family: "e-Ukraine", "Montserrat", "Manrope", sans-serif;
+    font-size: 20px; font-weight: 500; line-height: 1.24;
+    letter-spacing: -0.2px; text-transform: uppercase; color: #0b0f14;
   }
   .dots-btn {
     width: 42px; height: 42px; border-radius: 50%; border: none;
     background: #050608; color: #ffffff; display: flex; align-items: center;
     justify-content: center; font-size: 15px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0;
   }
-  .qr-box { width: 214px; height: 214px; border-radius: 20px; background: #fff; padding: 14px; }
+  .qr-box { width: min(296px, 84vw); aspect-ratio: 1 / 1; height: auto; border-radius: 22px; background: #fff; padding: 10px; }
   .barcode {
     width: 82%; height: 50px; border-radius: 8px;
     background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 5px, #111 5px 9px, transparent 9px 11px, #111 11px 13px, transparent 13px 17px);
@@ -260,12 +273,12 @@
   .dot.active { width: 7px; background: #ffffff; transform: none; }
 
   @media (max-width: 380px) {
-    .doc-body { grid-template-columns: 128px 1fr; gap: 16px; padding: 0 20px; }
-    .photo-box { width: 128px; height: 196px; }
-    .doc-title { font-size: 25px; }
-    .field-label { font-size: 14.5px; }
-    .field-val { font-size: 15.5px; }
-    .fio { font-size: 21px; }
+    .doc-body { grid-template-columns: 116px 1fr; gap: 15px; padding: 0 18px; }
+    .photo-box { width: 116px; height: 180px; }
+    .doc-title { font-size: 19.5px; }
+    .field-label { font-size: 14px; }
+    .field-val { font-size: 14px; }
+    .fio { font-size: 19px; }
   }
 
   /* Feed */
@@ -707,23 +720,42 @@ function switchTab(tab) {
 }
 
 function makeQrSvg(seed) {
+  const N = 65; // очень мелкие и частые пиксели
   let h = 2166136261, rects = '';
-  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
-  for (let y = 0; y < 21; y++) {
-    for (let x = 0; x < 21; x++) {
-      const c = (x < 7 && y < 7) || (x >= 14 && y < 7) || (x < 7 && y >= 14);
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  // Mulberry32 PRNG для равномерного визуального хаоса без полос и паттернов
+  let s = h >>> 0;
+  const rand = () => {
+    s = (s + 0x6D2B79F5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const inTL = x < 7 && y < 7;
+      const inTR = x >= N - 7 && y < 7;
+      const inBL = x < 7 && y >= N - 7;
+      const inTLPad = x < 8 && y < 8;
+      const inTRPad = x >= N - 8 && y < 8;
+      const inBLPad = x < 8 && y >= N - 8;
       let on = false;
-      if (c) {
-        const lx = x >= 14 ? x - 14 : x, ly = y >= 14 ? y - 14 : y;
+      if (inTL || inTR || inBL) {
+        const lx = inTR ? x - (N - 7) : x;
+        const ly = inBL ? y - (N - 7) : y;
         on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4);
+      } else if (inTLPad || inTRPad || inBLPad) {
+        on = false;
       } else {
-        h = (Math.imul(h ^ (x * 31 + y * 17), 1103515245) + 12345) >>> 0;
-        on = (h & 3) === 0;
+        on = rand() > 0.48;
       }
       if (on) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0a0f14"/>`;
     }
   }
-  return `<svg viewBox="0 0 21 21" width="100%" height="100%" shape-rendering="crispEdges">${rects}</svg>`;
+  return `<svg viewBox="0 0 ${N} ${N}" width="100%" height="100%" shape-rendering="crispEdges">${rects}</svg>`;
 }
 
 function refreshQr(e) {
@@ -783,7 +815,6 @@ function renderDocs() {
           <div class="card-face card-back">
             <div style="font-weight:700;font-size:18px;">${escapeHtml(d.title)}</div>
             <div class="qr-box">${makeQrSvg(d.id + state.rnokpp)}</div>
-            <div class="barcode"></div>
             <div class="qr-timer" data-qr-idx="${i}">Код дійсний ще 03:00</div>
             <button class="qr-refresh-btn" data-qr-btn="${i}" onclick="refreshQr(event)">Оновити QR</button>
           </div>
